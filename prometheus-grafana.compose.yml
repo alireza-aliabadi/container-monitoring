@@ -1,0 +1,27 @@
+services:
+  prometheus:
+    image: prometheus:v2.53.1
+    pull_policy: if_not_present
+    restart: unless-stopped
+    container_name: prometheus
+    networks:
+      - prometheus-grafana
+    ports:
+      - "9090:9090"
+    volumes:
+      - "./config/prometheus.yml:/etc/prometheus/prometheus.yml"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+  grafana:
+    image: grafana:11.1.0
+    pull_policy: if_not_present
+    restart: unless-stopped
+    container_name: grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - prometheus-grafana
+    ports:
+      - "3000:3000"
+networks:
+  prometheus-grafana:

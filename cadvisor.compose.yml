@@ -1,0 +1,19 @@
+services:
+  cadvisor:
+    image: cadvisor:0.49.1
+    pull_policy: if_not_present
+    restart: on-failure
+    container_name: cadvisor
+    networks:
+      - cadvisor
+    volumes:
+      - "/:/rootfs:ro"
+      - "/var/run:/var/run:ro"
+      - "/sys:/sys:ro"
+      - "/var/lib/docker:/var/lib/docker:ro"
+      - "/dev/disk:/dev/disk:ro"
+    ports:
+      - "host port:cotnainer port"
+networks:
+  cadvisor:
+  
