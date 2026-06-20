@@ -22,5 +22,6 @@ container monitoring service which have **cadvisor** to fetch container metrics,
 > **[Docker-monitoring-template.json](./Docker-monitoring-template.json)** or **[Docker-monitoring-template.json](./Docker-monitoring-template-with-ips.json)** is preconfigured grafana dashboard which can import and use it as your wish.
 
 #### Screenshots
-[img1](./img1.jpg)
-[img2](./img2.png)
+![img1](./img1.jpg)
+
+![img2](./img2.png)
